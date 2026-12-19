@@ -1,0 +1,18 @@
+@host = http://localhost:5099
+
+GET {{host}}/health
+
+###
+POST {{host}}/api/screenings
+Content-Type: application/json
+
+{ "referenceId": "cust-001", "name": "Muhammad Alrashidy", "country": "AE" }
+
+###
+POST {{host}}/api/screenings/batch
+Content-Type: application/json
+
+[
+  { "referenceId": "a", "name": "Arkady Zhukov", "dateOfBirth": "1962-04-25" },
+  { "referenceId": "b", "name": "Priya Sharma" }
+]
